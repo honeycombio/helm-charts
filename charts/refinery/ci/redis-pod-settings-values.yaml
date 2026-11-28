@@ -1,0 +1,17 @@
+resources:
+  limits:
+    cpu: 100m
+    memory: 200M
+  requests:
+    cpu: 100m
+    memory: 200M
+
+podSecurityContext:
+  fsGroup: 2000
+
+redis:
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 999
+    fsGroup: 999
+  imagePullSecrets: []
