@@ -120,6 +120,32 @@ Deploy marker image
 {{- end }}
 
 {{/*
+Pod security context for the Redis deployment. Uses redis.podSecurityContext
+when it is set, including an explicit empty map, and falls back to the
+top-level podSecurityContext otherwise so existing installs render unchanged.
+*/}}
+{{- define "refinery.redis.podSecurityContext" -}}
+{{- if kindIs "invalid" .Values.redis.podSecurityContext -}}
+{{- toYaml .Values.podSecurityContext -}}
+{{- else -}}
+{{- toYaml .Values.redis.podSecurityContext -}}
+{{- end -}}
+{{- end }}
+
+{{/*
+Image pull secrets for the Redis deployment. Uses redis.imagePullSecrets when
+it is set, including an explicit empty list, and falls back to the top-level
+imagePullSecrets otherwise.
+*/}}
+{{- define "refinery.redis.imagePullSecrets" -}}
+{{- if kindIs "invalid" .Values.redis.imagePullSecrets -}}
+{{- toYaml .Values.imagePullSecrets -}}
+{{- else -}}
+{{- toYaml .Values.redis.imagePullSecrets -}}
+{{- end -}}
+{{- end }}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "refinery.serviceAccountName" -}}

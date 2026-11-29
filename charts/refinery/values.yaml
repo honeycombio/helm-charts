@@ -254,7 +254,17 @@ redis:
     labels: {}
     annotations: {}
 
-  # Security context for Redis pods
+  # Pod level security context for the Redis pod. When unset, the top-level
+  # podSecurityContext is used. Set to {} to run Redis with no pod security context.
+  # podSecurityContext:
+  #   fsGroup: 1000
+
+  # Image pull secrets for the Redis pod. When unset, the top-level
+  # imagePullSecrets are used. Set to [] to pull the Redis image anonymously.
+  # imagePullSecrets:
+  #   - name: my-registry-secret
+
+  # Security context for Redis container
   securityContext: {}
     # capabilities:
     #   drop:
